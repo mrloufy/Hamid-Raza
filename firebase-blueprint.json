@@ -1,0 +1,57 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Portfolio Project",
+      "description": "Details of a project in the portfolio",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "bookType": { "type": "string" },
+        "description": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "category": { "type": "string" },
+        "isHidden": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "imageUrl"]
+    },
+    "KdpCategory": {
+      "title": "KDP Category",
+      "description": "A category for KDP books",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "isHidden": { "type": "boolean" },
+        "orderIndex": { "type": "integer" }
+      },
+      "required": ["title"]
+    },
+    "SiteConfig": {
+      "title": "Site Configuration",
+      "description": "The full site content configuration",
+      "type": "object",
+      "properties": {
+        "content": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "projects/{projectId}": {
+      "schema": "Project",
+      "description": "Collection of portfolio projects"
+    },
+    "categories/{categoryId}": {
+      "schema": "KdpCategory",
+      "description": "Collection of book categories"
+    },
+    "site_config/{configId}": {
+      "schema": "SiteConfig",
+      "description": "Site-wide configuration settings"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+
+/* 
+  Tailwind is loaded via CDN in index.html.
+  This file contains custom global overrides only.
+*/
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ensure full height for the root element */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
